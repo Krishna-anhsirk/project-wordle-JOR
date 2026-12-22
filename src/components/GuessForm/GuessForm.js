@@ -1,14 +1,13 @@
 import React from 'react';
 
-function GuessForm() {
+function GuessForm({ guessHistory, setGuessHistory }) {
   const [userGuess, setUserGuess] = React.useState('');
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    if (userGuess.length !== 5) {
-      return;
-    }
+    const nextGuess = [...guessHistory, userGuess];
+    setGuessHistory(nextGuess);
 
     console.info({ userGuess });
     setUserGuess('');
@@ -22,7 +21,8 @@ function GuessForm() {
         value={userGuess}
         required
         minLength={5}
-        // pattern="[A-Z]{5}"
+        pattern="[A-Z]{5}"
+        title="5 letter word"
         maxLength={5}
         onChange={(e) => setUserGuess(e.target.value.toUpperCase())}
       />
