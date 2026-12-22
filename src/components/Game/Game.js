@@ -4,28 +4,15 @@ import { sample } from '../../utils';
 import { WORDS } from '../../data';
 import GuessForm from '../GuessForm';
 
+// Pick a random word on every pageload.
+const answer = sample(WORDS);
+// To make debugging easier, we'll log the solution in the console.
+console.info({ answer });
+
 function Game() {
-  const [userGuess, setUserGuess] = React.useState('');
-  const answer = sample(WORDS);
-
-  function onSubmit(e) {
-    e.preventDefault();
-
-    if (userGuess.length !== 5) {
-      return;
-    }
-
-    console.info({ answer });
-    setUserGuess('');
-  }
-
   return (
     <>
-      <GuessForm
-        userGuess={userGuess}
-        setUserGuess={setUserGuess}
-        onSubmit={onSubmit}
-      />
+      <GuessForm />
     </>
   );
 }
