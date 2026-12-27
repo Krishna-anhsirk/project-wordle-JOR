@@ -1,13 +1,12 @@
 import React from 'react';
 
-function GuessForm({ guessHistory, setGuessHistory }) {
+function GuessForm({ handleSubmitGuess }) {
   const [userGuess, setUserGuess] = React.useState('');
 
   function handleSubmit(e) {
     e.preventDefault();
 
-    const nextGuess = [...guessHistory, userGuess];
-    setGuessHistory(nextGuess);
+    handleSubmitGuess(userGuess);
 
     console.info({ userGuess });
     setUserGuess('');

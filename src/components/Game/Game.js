@@ -14,13 +14,15 @@ console.info({ answer });
 function Game() {
   const [guessHistory, setGuessHistory] = React.useState([]);
 
+  const handleSubmitGuess = (userGuess) => {
+    const nextGuess = [...guessHistory, userGuess];
+    setGuessHistory(nextGuess);
+  };
+
   return (
     <>
       <UserGuesses guessHistory={guessHistory} />
-      <GuessForm
-        guessHistory={guessHistory}
-        setGuessHistory={setGuessHistory}
-      />
+      <GuessForm handleSubmitGuess={handleSubmitGuess} />
     </>
   );
 }
