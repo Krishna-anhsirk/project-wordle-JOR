@@ -4,6 +4,7 @@ import { sample } from '../../utils';
 import { WORDS } from '../../data';
 
 import GuessForm from '../GuessForm';
+import { NUM_OF_GUESSES_ALLOWED } from '../../constants.js';
 import UserGuesses from '../UserGuesses';
 
 // Pick a random word on every pageload.
@@ -15,6 +16,8 @@ function Game() {
   const [guessHistory, setGuessHistory] = React.useState([]);
 
   const handleSubmitGuess = (userGuess) => {
+    if (guessHistory.length === NUM_OF_GUESSES_ALLOWED) return;
+
     const nextGuess = [...guessHistory, userGuess];
     setGuessHistory(nextGuess);
   };
