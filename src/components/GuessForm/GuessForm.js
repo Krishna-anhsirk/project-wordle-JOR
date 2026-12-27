@@ -1,6 +1,6 @@
 import React from 'react';
 
-function GuessForm({ handleSubmitGuess }) {
+function GuessForm({ gameResult, handleSubmitGuess }) {
   const [userGuess, setUserGuess] = React.useState('');
 
   function handleSubmit(e) {
@@ -24,6 +24,7 @@ function GuessForm({ handleSubmitGuess }) {
         title="5 letter word"
         maxLength={5}
         onChange={(e) => setUserGuess(e.target.value.toUpperCase())}
+        disabled={!!gameResult}
       />
     </form>
   );
