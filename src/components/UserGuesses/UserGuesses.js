@@ -5,7 +5,7 @@ import { NUM_OF_GUESSES_ALLOWED } from '../../constants.js';
 import { range } from '../../utils.js';
 
 function UserGuesses({ guessHistory }) {
-  const emptyCellArray = range(guessHistory.length, NUM_OF_GUESSES_ALLOWED, 1);
+  const stubGuesses = range(guessHistory.length, NUM_OF_GUESSES_ALLOWED, 1);
 
   return (
     <div className="guess-results">
@@ -16,7 +16,7 @@ function UserGuesses({ guessHistory }) {
 
       {/* Empty cells */}
       {guessHistory.length < NUM_OF_GUESSES_ALLOWED &&
-        emptyCellArray.map((num) => <Guess key={num} />)}
+        stubGuesses.map((num) => <Guess key={num} />)}
     </div>
   );
 }
