@@ -1,6 +1,7 @@
 import React from 'react';
+import { checkGuess } from '../../game-helpers';
 
-function Guess({ word }) {
+function Guess({ word, answer }) {
   if (!word) {
     return (
       <p className="guess">
@@ -13,10 +14,12 @@ function Guess({ word }) {
     );
   }
 
+  const validatedWord = checkGuess(word, answer);
+
   return (
     <p className="guess">
-      {word.split('').map((letter, index) => (
-        <span key={index} className="cell">
+      {validatedWord.map(({ letter, status }, index) => (
+        <span key={index} className={`cell ${status}`}>
           {letter}
         </span>
       ))}

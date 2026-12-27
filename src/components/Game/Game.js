@@ -24,7 +24,7 @@ function Game() {
 
   return (
     <>
-      <UserGuesses guessHistory={guessHistory} />
+      <UserGuesses answer={answer} guessHistory={guessHistory} />
       <GuessForm handleSubmitGuess={handleSubmitGuess} />
     </>
   );
